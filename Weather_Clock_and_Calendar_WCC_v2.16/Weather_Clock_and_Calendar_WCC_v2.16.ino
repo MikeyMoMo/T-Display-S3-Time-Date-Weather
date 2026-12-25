@@ -343,11 +343,12 @@ void setup()
   //  iHomeOffset = (iHomeOffset / 100) * 3600 + iHomeOffset % 100 * 60;
   //  Serial.printf("Home offset %i\r\n", iHomeOffset);
 
-  setBrightness(false);  // Find the hour and set the display brightness.
+  //  setBrightness(false);  // Find the hour and set the display brightness.
   // Serial.printf("4-Set brightness to %d\r\n", brightness);
   showCurrentCondx();
   time(&lastOn);              // Start the "screen on" timer now.
   displayStatus = displayOn;
+  ledcWrite(TFT_BL, screensExtraBright);  // Turn the display on bigly for init messages.
 }
 /***************************************************************************/
 void loop()
@@ -394,13 +395,14 @@ void loop()
           // (i.e. its BLANK_SECS on-time has run out).
           if (lastOn + BLANK_SECS < testOn) {
             if (!screenOn) {
-              Serial.println("Turning display on via button press.");
+              // Serial.println("Turning display on via button press.");
               tft.writecommand(ST7789_DISPON);  // Turn on display hardware
               screenOn = true;
-              setBrightness(true);
+              // setBrightness(true);
+              ledcWrite(TFT_BL, screensExtraBright);  
             }
             // Turn the display on bigly for init messages.
-            ledcWrite(TFT_BL, screensExtraBright);
+            //            ledcWrite(TFT_BL, screensExtraBright);
             tft.fillScreen(TFT_WHITE);
             tft.setTextColor(TFT_BLACK, TFT_WHITE);
             tft.setTextDatum(TC_DATUM);
@@ -418,9 +420,6 @@ void loop()
             ofr.cprintf("Temperature: %i%s",
                         int(lroundf(current_temp)),
                         (multiCity[whichCity].units == "imperial" ? "°F" : "°C"));
-            // >>> NOTE: int(x + 0.5) rounds wrong below zero (-2.7 -> -2).
-            // >>>   lroundf(current_temp) handles negatives correctly.
-
             ofr.setCursor(xCenter,  buttonLine4);
             ofr.cprintf("Humidity: %d%%", current_humidity);
             delay(5000);   // Leave the splash up 5 s (clock pauses).
@@ -429,7 +428,7 @@ void loop()
         forceDisplayOn = false;
       }
       time(&lastOn);  // Restart display the blank timer.
-      setBrightness(true);
+      //      setBrightness(true);
       // Serial.printf("5-Set brightness to %d\r\n", brightness);
     }
   }
@@ -455,10 +454,11 @@ void loop()
       if (!screenOn) {
         tft.writecommand(ST7789_DISPON);  // Turn on display hardware
         screenOn = true;
-        setBrightness(true);
+        //        setBrightness(true);
+        ledcWrite(TFT_BL, screensExtraBright);  // Turn the display on bigly for init messages.
       }
       // Turn the display on bigly for init messages.
-      ledcWrite(TFT_BL, screensExtraBright);
+      //      ledcWrite(TFT_BL, screensExtraBright);
       // Load a different font
       sprite.unloadFont(); sprite.loadFont(BritanicBold36);
       sprite.setTextColor(TFT_BLACK, TFT_WHITE);

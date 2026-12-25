@@ -15,7 +15,7 @@
     | Updated at: HH:MM                                 |
     +---------------------------------------------------+
   A thin colour-bar JPEG (colorbar.h) is drawn at x = 138 as a divider.
-  ===========================================================================*/
+  =========================================================================*/
 /***************************************************************************/
 void showCurrentCondx()
 /***************************************************************************/
@@ -60,7 +60,7 @@ void showCurrentCondx()
         started = true;
       if (started && DOM <= daysInMonth) {
         if (DOM == dayInMonth)
-          sprite.setTextColor(TFT_BLACK, TFT_LIGHTGREY);  // Was TFT_WHITE
+          sprite.setTextColor(TFT_BLACK, TFT_LIGHTGREY);  
         else
           sprite.setTextColor(TFT_ORANGE, TFT_BLACK);
         sprite.drawString(String(DOM), cax + (j * caw),
@@ -72,17 +72,18 @@ void showCurrentCondx()
   }
   sprite.setTextDatum(TL_DATUM);
   sprite.setTextColor(TFT_WHITE, TFT_BLACK);
-  //--- Clock: HH:MM big, seconds smaller, then the date -----------------------
+  //--- Clock: HH:MM big, seconds smaller, then the date ------------------
   // Orbitron_Light_32/24 come with TFT_eSPI (needs LOAD_GFXFF / smooth
   // font options in the User_Setup).
   sprite.setFreeFont(&Orbitron_Light_32);
   strLength = sprite.drawString(String(timeHour) + ":" + String(timeMin),
                                 150, -6);
-  //  strLength2 = sprite.drawString(String(timeMin), 150 + strLength1, -6);
+  // strLength2 = sprite.drawString(String(timeMin), 150 + strLength1, -6);
 
   sprite.setFreeFont(&Orbitron_Light_24);
   sprite.setTextColor(0xD399, TFT_BLACK);
-  //  sprite.drawString(String(timeSec), 150 + strLength1 + strLength2 + 6, -4);
+  //  sprite.drawString(String(timeSec),
+  //                    150 + strLength1 + strLength2 + 6, -4);
   sprite.drawString(String(timeSec), 150 + strLength + 6, -4);
 
   sprite.setTextColor(0x35F9, TFT_BLACK);
@@ -93,11 +94,11 @@ void showCurrentCondx()
   sprite.setTextColor(TFT_DARKGREY, TFT_BLACK);
 
   // Grey rule between the date and the calendar.
-  sprite.drawLine(cax - 10, cay - 10, cax + 177, cay - 10, myGray);  // was 152
+  sprite.drawLine(cax - 10, cay - 10, cax + 177, cay - 10, myGray);
 
   sprite.setTextColor(0x35F9, TFT_BLACK);
   sprite.setFreeFont(&FreeSans9pt7b);
-  //--- Left column labels ----------------------------------------------------
+  //--- Left column labels ------------------------------------------------
   int yPos = 10;
   sprite.drawString("Temp", 0, yPos);
   sprite.drawString("Hum",  0, yPos + 30);
@@ -115,7 +116,7 @@ void showCurrentCondx()
   //  if (!strcmp(current_weather_0_main, "Clouds")) {
   if (current_weather_0_main == "Clouds") {
     sprite.setTextDatum(TR_DATUM);
-    sprite.drawString(String(current_clouds) + "%", 115, yPos + 120);  // was 110
+    sprite.drawString(String(current_clouds) + "%", 115, yPos + 120);
     sprite.setTextDatum(TL_DATUM);
   }
   sprite.setTextColor(TFT_DARKGREY, TFT_BLACK);
@@ -133,7 +134,7 @@ void showCurrentCondx()
 
   yPos = 5;
   // Temperature
-  //--- Left column values --------------------------------------------------
+  //--- Left column values -----------------------------------------------
   // ` (back-tick) is drawn as a degree sign by these fonts.
   // >>> NOTE: int(x + .5) rounds -2.7 to -2.  lroundf() is correct for both
   // >>>   signs (matters for your US cities in winter).
@@ -164,9 +165,6 @@ void showCurrentCondx()
   else
     wWind = current_wind_speed;   // already mph from OWM
   if (wWind < 0.01) wWind = 0.;  // Silly thing is putting up -0.00 m/h!
-  // (The "-0.00" was probably this uninitialised value, not OWM.)
-  // >>> NOTE: "m/h" reads as metres per hour; "mph" and "km/h" are the usual
-  // >>>   abbreviations.
   if (wWind > 9.99) {
     sprintf(workChar, "%.0f %s",
             wWind, multiCity[whichCity].units == "imperial" ? "mph" : "k/h");

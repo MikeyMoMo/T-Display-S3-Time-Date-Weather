@@ -70,10 +70,10 @@ void fetch_and_decode_Forecast()
     HTTPClient http;
     http.setTimeout(10000);
     while (httpCode != 200) {
-      Serial.print("\r\nOWM Forecast Request at ");
-      getMyTime(); Serial.print(fullTimeDate);
-      Serial.printf(" for %s.\r\n", multiCity[whichCity].CityName.c_str());
-      Serial.println(ForecastEndpoint);
+      //      Serial.print("\r\nOWM Forecast Request at ");
+      //      getMyTime(); Serial.print(fullTimeDate);
+      //      Serial.printf(" for %s.\r\n", multiCity[whichCity].CityName.c_str());
+      //      Serial.println(ForecastEndpoint);
       http.begin(ForecastEndpoint);  //Specify the URL
       httpCode = http.GET();         //Make the request
       if (httpCode != 200) {
@@ -123,7 +123,7 @@ void fetch_and_decode_Forecast()
     JsonObject city = doc["city"];
     const char* cTown = city["name"];  // Echo back of the city name.
     sTown = String(cTown);
-    Serial.print("Fetch complete for "); Serial.println(sTown);
+    //    Serial.print("Fetch complete for "); Serial.println(sTown);
     city_timezone = city["timezone"];
     // Serial.printf("Time offset from UTC %i\r\n", city_timezone);
 #if defined DO_FORECAST_PRINTS
@@ -243,7 +243,7 @@ void fetch_and_decode_Forecast()
     //--- Done ----------------------------------------------------------------
     // >>> NOTE: getMyTime() is called twice on the next two lines; once is
     // >>>   enough (or just call printMyTime()).
-    Serial.print("OWM Forecast Complete at "); getMyTime();
-    getMyTime(); Serial.println(fullTimeDate);
+    //    Serial.print("OWM Forecast Complete at ");
+    //    getMyTime(); Serial.println(fullTimeDate);
   }
 }

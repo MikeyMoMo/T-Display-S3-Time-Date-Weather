@@ -19,12 +19,12 @@ void graphTheSnow()
   String legend;
   int prevDay = -1, intMyDay, intBackup, dayX;
 
- if (ThreeHourSamples < 2) {
-  Serial.println("No 3-hour sample data"); 
-  return; 
+  if (ThreeHourSamples < 2) {
+    Serial.println("No 3-hour sample data");
+    return;
   }
- 
- if (multiCity[whichCity].units == "imperial")
+
+  if (multiCity[whichCity].units == "imperial")
     legend = "3-Hourly Snowfall amount (in) (5 Days)";
   else
     legend = "3-Hourly Snowfall amount (mm) (5 Days)";
@@ -231,7 +231,8 @@ void graphTheSnow()
   if (!screenOn) {
     tft.writecommand(ST7789_DISPON);  // Turn on display hardware
     screenOn = true;
-    setBrightness(true);
+    ledcWrite(TFT_BL, screensExtraBright);  // Turn the display on bigly for init messages.
+    //    setBrightness(true);
   }
   ledcWrite(TFT_BL, screensExtraBright);  // Turn the display on bigly for init messages.
   sprite.pushSprite(0, 0);

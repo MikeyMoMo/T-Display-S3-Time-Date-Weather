@@ -101,14 +101,14 @@ int myOrientation = ORIENT_POWER_LEFT;
 // Backlight PWM value (0 = off ... 255 = full) for each HOME-city hour.
 // >>> See setBrightness() - most screens currently override this with 200.
 //                           0    1    2    3    4    5
-int ihourlyBrilliance[] = { 80,  80,  80,  80,  80,  80,      //  0- 5
-                            //6   7    8    9   10   11
-                            80,  80,  80,  80,  80, 100,      //  6-11
-                            //12  13   14   15   16   17
-                            120, 130, 140, 150, 160, 160,     // 12-17
-                            //18  19   20   21   22   23
-                            160, 160, 140, 120,  80,  80      // 18-23
-                          };
+//int ihourlyBrilliance[] = { 80,  80,  80,  80,  80,  80,      //  0- 5
+//                            //6   7    8    9   10   11
+//                            80,  80,  80,  80,  80, 100,      //  6-11
+//                            //12  13   14   15   16   17
+//                            120, 130, 140, 150, 160, 160,     // 12-17
+//                            //18  19   20   21   22   23
+//                            160, 160, 140, 120,  80,  80      // 18-23
+//                          };
 //----------------------//
 #else  // for Mike
 //----------------------//
@@ -151,14 +151,14 @@ int myOrientation = ORIENT_POWER_LEFT;
 #define BLANK_SECS 240  // 4 minutes on, then go to black to save the display.
 
 //                           0    1    2    3    4    5
-int ihourlyBrilliance[] = { 80,  80,  80,  80,  80,  80,      //  0- 5
-                            //6   7    8    9   10   11
-                            80,  80,  80,  80,  80, 100,      //  6-11
-                            //12  13   14   15   16   17
-                            120, 130, 140, 150, 160, 160,     // 12-17
-                            //18  19   20   21   22   23
-                            160, 160, 140, 120,  80,  80      // 18-23
-                          };
+//int ihourlyBrilliance[] = { 80,  80,  80,  80,  80,  80,      //  0- 5
+//                            //6   7    8    9   10   11
+//                            80,  80,  80,  80,  80, 100,      //  6-11
+//                            //12  13   14   15   16   17
+//                            120, 130, 140, 150, 160, 160,     // 12-17
+//                            //18  19   20   21   22   23
+//                            160, 160, 140, 120,  80,  80      // 18-23
+//                          };
 //----------------------//
 #endif  // End for Mike //
 
@@ -219,7 +219,7 @@ char vers[ofr.FT_VERSION_STRING_SIZE];
 char cred[ofr.CREDIT_STRING_SIZE];   // >>> unused
 
 //C:\Users\bangu\AppData\Local\Arduino15\packages\esp32\hardware\esp32\
-  x.x.x\tools\sdk\esp32s3\include\lwip\include\apps
+x.x.x\tools\sdk\esp32s3\include\lwip\include\apps
 #include "esp_sntp.h"        // sntp_set_sync_interval / sync callback.
 
 //===========================================================================
@@ -230,7 +230,7 @@ time_t lastOn, testOn;      // lastOn = epoch when the screen was last woken.
 char fullTimeDate[100];     // "%c" formatted date/time for Serial logs.
 String sVer;                // Version text, built from the file name.
 // The default start city is the 0 element of the structs array.  It is
-//  usually the home city of the one you want to see the most. The selected city 
+//  usually the home city of the one you want to see the most. The selected city
 //   is now saved in Preferences.
 
 String oneCallEndpoint, ForecastEndpoint;   // Full request URLs (incl. key).

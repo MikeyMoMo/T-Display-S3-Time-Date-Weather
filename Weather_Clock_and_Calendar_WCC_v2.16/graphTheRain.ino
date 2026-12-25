@@ -8,11 +8,11 @@ void graphTheRain()
 //  >>>   and should be merged into one.
 /***************************************************************************/
 {
- if (ThreeHourSamples < 2) {
-  Serial.println("No 3-hour sample data"); 
-  return; 
+  if (ThreeHourSamples < 2) {
+    Serial.println("No 3-hour sample data");
+    return;
   }
- 
+
   //  unsigned long startMillis = millis();
   // The display is 170 x 320.  We will allow some margin at the bottom so
   //  less than 170 will be utilized.  Let's guess at 150 for now.
@@ -54,7 +54,7 @@ void graphTheRain()
   // >>> NOTE: both sides are int, so this is integer division: 288/40 = 7,
   // >>>   not 7.2.  The graph is 8 px narrower than intended.  Write
   // >>>   (tft.width() - graphLeftMargin) / float(ThreeHourSamples).
-//  float pixelsPerSampleH = (tft.width() - graphLeftMargin) / ThreeHourSamples;
+  //  float pixelsPerSampleH = (tft.width() - graphLeftMargin) / ThreeHourSamples;
   float pixelsPerSampleH = (tft.width() - graphLeftMargin) / float(ThreeHourSamples);
 
   // Now, fill in the gaps with linear interpelated numbers
@@ -218,7 +218,8 @@ void graphTheRain()
   if (!screenOn) {
     tft.writecommand(ST7789_DISPON);  // Turn on display hardware
     screenOn = true;
-    setBrightness(true);
+    ledcWrite(TFT_BL, screensExtraBright);  // Turn the display on bigly for init messages.
+    //    setBrightness(true);
   }
   ledcWrite(TFT_BL, screensExtraBright);  // Turn the display on bigly for init messages.
   sprite.pushSprite(0, 0);
